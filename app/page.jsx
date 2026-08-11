@@ -526,17 +526,18 @@ export default function Home() {
                 ))}
               </div>
             </div>
-        <div className="container mx-auto max-w-7xl px-4 py-6 text-center text-sm text-slate-500">
-          <div className="mb-2">
-            &copy; {new Date().getFullYear()} Wasee || Arafat. All rights reserved.
-          </div>
-          {visitCount !== null && (
-            <div className="inline-flex items-center justify-center bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold border border-blue-100 shadow-sm">
-              🚀 {visitCount.toLocaleString()} total visitors
-            </div>
-          )}
-        </div>
-      </footer>
+            <footer className="bg-slate-100 border-t pt-10 border-slate-200"> 
+              <div className="container mx-auto max-w-7xl px-4 py-6 text-center text-sm text-slate-500">
+                <div className="mb-2">
+                  &copy; {new Date().getFullYear()} Wasee || Arafat. All rights reserved.
+                </div>
+                {visitCount !== null && (
+                  <div className="inline-flex items-center justify-center bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold border border-blue-100 shadow-sm">
+                    🚀 {visitCount.toLocaleString()} total visitors
+                  </div>
+                )}
+              </div>
+            </footer>
           </section>
         </>
       )}
