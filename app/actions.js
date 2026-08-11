@@ -60,3 +60,22 @@ export async function searchBusRoutes(from, to) {
     return []
   }
 }
+
+export async function getVisitCount() {
+  try {
+    const client = await clientPromise
+    const db = client.db("dhakabus")
+    
+    // Increment the counter by 1 and return the updated document
+    const result = await db.collection("analytics").findOneAndUpdate(
+      { _id: "pageviews" },
+      { $inc: { count: 1 } },
+      { upsert: true, returnDocument: "after" }
+    )
+    
+    return result.count || 1
+  } catch (err) {
+    console.error("Error updating visit count:", err)
+    return null
+  }
+}
