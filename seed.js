@@ -2,12 +2,12 @@ const { MongoClient } = require('mongodb');
 const fs = require('fs');
 
 const fileContent = fs.readFileSync('./lib/bus-data.js', 'utf-8');
-const script = fileContent.replace('export const busRoutes', 'const busRoutes') + ';\nmodule.exports = busRoutes;';
+const script = 'const busRoutes = ' + fileContent + ';\nmodule.exports = busRoutes;';
 fs.writeFileSync('./temp-bus-data.js', script);
 
 const busRoutes = require('./temp-bus-data.js');
 
-const uri = "mongodb+srv://dhakaBus:Xtk1hvBm4lo8e6tO@cluster0.k15v9sg.mongodb.net/?appName=Cluster0";
+const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 
 async function run() {
